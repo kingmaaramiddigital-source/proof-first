@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to Get Marketing Clients Without Cold Calling | Proof First</title>
-<link rel="canonical" href="https://kingmaaramiddigital-source.github.io/proof-first/"><meta property="og:url" content="https://kingmaaramiddigital-source.github.io/proof-first/">
+<link rel="preconnect" href="https://www.raket.ph"><link rel="canonical" href="https://kingmaaramiddigital-source.github.io/proof-first/"><meta property="og:url" content="https://kingmaaramiddigital-source.github.io/proof-first/">
 <meta name="description" content="A PDF playbook and fillable workbook for freelance marketers. Find businesses to help, show useful proof, price your offer, and keep clients longer.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Proof First: Get Marketing Clients Without Cold Calling">
@@ -110,7 +110,7 @@ footer{padding:2rem 0 3rem;font-size:.92rem;color:var(--mute)}footer p{max-width
 </div></section>
 
 <section class="order" id="order"><div class="w kit"><div><h2>Start with one business and one useful idea</h2><ul><li>Proof First Playbook, 28 pages</li><li>Proof First Workbook, 12 fillable pages</li><li>Message, proposal, and weekly update templates</li><li>Teardown checklists for six marketing skills</li><li>A 30-day action plan</li></ul></div>
-<div class="pay"><h3>Proof First</h3><p class="n" id="price"></p><p>One payment for both PDFs. Includes 12% VAT.</p><p id="refund" hidden></p><a class="btn" id="buy"></a></div></div></section>
+<div class="pay"><h3>Proof First</h3><p class="n" id="price"></p><p>One payment for both PDFs. Includes 12% VAT.</p><p id="refund" hidden></p><a class="btn" id="buy"></a><p id="wait" role="status" style="margin-top:.75rem"></p></div></div></section>
 </main>
 <footer><div class="w"><p>© 2026 King Maynard Josue. For education only. Clients and income are not guaranteed. Facebook and Meta are trademarks of Meta Platforms, Inc., which does not sponsor or endorse this product.</p></div></footer>
 <script>
@@ -123,7 +123,9 @@ const $=id=>document.getElementById(id);
 $("price").textContent=PRICE;
 if(REFUND){$("refund").textContent=REFUND;$("refund").hidden=false}
 const buy=$("buy");
-if(ORDER_LINK.startsWith("https://")){buy.href=ORDER_LINK;buy.textContent="Buy Proof First"}
+if(ORDER_LINK.startsWith("https://")){buy.href=ORDER_LINK;buy.textContent="Buy Proof First";
+buy.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;buy.textContent="Opening Raket.PH…";$("wait").textContent="Raket.PH handles the payment. It can take up to a minute to open when it is busy, so please keep this page open."});
+addEventListener("pageshow",()=>{buy.textContent="Buy Proof First";$("wait").textContent=""})}
 else{buy.textContent="Orders open soon";buy.setAttribute("aria-disabled","true");buy.setAttribute("role","link")}
 $("tog").onclick=()=>{const f=$("demo").classList.toggle("fixed");$("tog").textContent=f?"Show the problem":"Show the fix";$("say").textContent=f?"The page now matches the ad. Booking comes first.":"The ad promises a consultation. Where do I book?"};
 </script>
